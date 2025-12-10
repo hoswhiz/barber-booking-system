@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>نوبت‌دهی آرایشگاه</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="header">
+        <h1><i class="fas fa-cut"></i> آرایشگاه مسترکات</h1>
+        <div class="today">امروز: <%= today %>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-header">
+            <h2 class="section-title"><i class="fas fa-calendar-alt"></i> انتخاب نوبت</h2>
+            <button id="refreshSlotsBtn" class="btn-small" title="به‌روزرسانی">
+                <i class="fas fa-sync-alt"></i>
+            </button>
+        </div>
+        <div id="slotsContainer">
+            <!-- اسلات‌ها اینجا نمایش داده می‌شوند -->
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title"><i class="fas fa-user"></i> اطلاعات شخصی</h2>
+        <form id="appointmentForm">
+            <div class="form-group">
+                <label for="fullName">
+                    <i class="fas fa-user-circle"></i> نام و نام خانوادگی
+                </label>
+                <input type="text" id="fullName" class="form-control" placeholder="مثال: حسین موسوی" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">
+                    <i class="fas fa-phone"></i> شماره تماس
+                </label>
+                <input type="tel" id="phone" class="form-control" placeholder="09123456789" pattern="09[0-9]{9}"
+                    required>
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn" disabled>
+                <i class="fas fa-check"></i> ثبت نوبت
+            </button>
+            <div id="message" class="message" style="display: none;margin-top: 10px;"></div>
+        </form>
+    </div>
+
+    <div class="info-box">
+        <h3><i class="fas fa-info-circle"></i> نکات مهم</h3>
+        <ul>
+            <li><i class="fas fa-check-circle"></i> هر شماره فقط می‌تواند یک نوبت داشته باشد</li>
+            <li><i class="fas fa-clock"></i> نوبت‌گیری حداکثر تا 48 ساعت آینده امکان‌پذیر است</li>
+            <li><i class="fas fa-calendar"></i> نوبت‌های سبز رنگ آزاد و خاکستری پر هستند</li>
+            <li><i class="fas fa-exclamation-triangle"></i> در صورت لغو نوبت، با مدیریت تماس بگیرید</li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 0.9rem; color: #777;">ساخته شده با 💚 در لنده</p>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+
+</html>

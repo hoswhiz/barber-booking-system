@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>پنل مدیریت</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .admin-header {
+            background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .settings-form {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .setting-row:last-child {
+            border-bottom: none;
+        }
+
+        .setting-label {
+            font-weight: 500;
+            color: #495057;
+        }
+
+        .setting-input {
+            width: 100px;
+            padding: 8px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .setting-checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e9ecef;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .appointment-item {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .appointment-item:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6c757d;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #dee2e6;
+        }
+
+        .tool-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="admin-header">
+        <h1><i class="fas fa-cogs"></i> پنل مدیریت آرایشگاه</h1>
+        <p>امروز: <%= today %>
+        </p>
+        <a href="/" class="btn" style="background: white; color: #2E7D32; margin-top: 10px;">
+            <i class="fas fa-arrow-right"></i> بازگشت به صفحه اصلی
+        </a>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title"><i class="fas fa-sliders-h"></i> تنظیمات</h2>
+
+        <div class="settings-form">
+            <h3><i class="fas fa-clock"></i> زمان‌بندی کاری</h3>
+
+            <div class="setting-row">
+                <span class="setting-label">ساعت شروع کار:</span>
+                <input type="number" id="startHour" class="setting-input" min="0" max="23" value="9">
+            </div>
+
+            <div class="setting-row">
+                <span class="setting-label">ساعت پایان کار:</span>
+                <input type="number" id="endHour" class="setting-input" min="1" max="24" value="20">
+            </div>
+
+            <div class="setting-row">
+                <span class="setting-label">مدت زمان هر نوبت (دقیقه):</span>
+                <input type="number" id="slotDuration" class="setting-input" min="15" max="120" step="15" value="30">
+            </div>
+
+            <div class="setting-row">
+                <span class="setting-label">حداکثر روزهای آینده برای رزرو:</span>
+                <input type="number" id="maxFutureDays" class="setting-input" min="1" max="7" value="2">
+            </div>
+
+            <h3 style="margin-top: 25px;"><i class="fas fa-utensils"></i> زمان ناهار</h3>
+
+            <div class="setting-row">
+                <span class="setting-label">زمان ناهار فعال باشد:</span>
+                <input type="checkbox" id="lunchBreak" class="setting-checkbox" checked>
+            </div>
+
+            <div class="setting-row">
+                <span class="setting-label">ساعت شروع ناهار:</span>
+                <input type="number" id="lunchStart" class="setting-input" min="0" max="23" value="12">
+            </div>
+
+            <div class="setting-row">
+                <span class="setting-label">ساعت پایان ناهار:</span>
+                <input type="number" id="lunchEnd" class="setting-input" min="1" max="24" value="14">
+            </div>
+
+            <button id="saveSettingsBtn" class="btn" style="margin-top: 20px; width: 100%;">
+                <i class="fas fa-save"></i> ذخیره تنظیمات
+            </button>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title"><i class="fas fa-chart-bar"></i> آمار سیستم</h2>
+        <div id="systemStatus">
+            <!-- آمار سیستم اینجا نمایش داده می‌شود -->
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title"><i class="fas fa-history"></i> بک‌آپ و بازیابی</h2>
+        <div class="settings-form">
+            <div id="backupStatus">
+                <!-- وضعیت بک‌آپ -->
+            </div>
+
+            <div class="tool-buttons">
+                <button id="restoreBackupBtn" class="btn" style="background-color: #FF9800;">
+                    <i class="fas fa-undo"></i> بازیابی از بک‌آپ
+                </button>
+
+                <button id="repairSystemBtn" class="btn" style="background-color: #F44336;">
+                    <i class="fas fa-wrench"></i> ترمیم سیستم
+                </button>
+
+                <button id="reloadPageBtn" class="btn" style="background-color: #2196F3;">
+                    <i class="fas fa-redo"></i> رفرش صفحه
+                </button>
+            </div>
+
+            <div style="margin-top: 20px; padding: 15px; background: #FFF3E0; border-radius: 6px;">
+                <p style="margin: 0; color: #E65100;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <strong>توجه:</strong> عملیات بازیابی و ترمیم غیرقابل بازگشت هستند.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title"><i class="fas fa-list"></i> نوبت‌های ثبت شده</h2>
+
+        <% if (appointments.length===0) { %>
+            <div class="empty-state">
+                <i class="fas fa-calendar-times"></i>
+                <p>هیچ نوبتی ثبت نشده است</p>
+            </div>
+            <% } else { %>
+                <% appointments.forEach(apt=> { %>
+                    <div class="appointment-item">
+                        <div>
+                            <h4 style="margin: 0 0 10px 0; color: #2E7D32;">
+                                <i class="fas fa-user"></i>
+                                <%= apt.fullName %>
+                            </h4>
+                            <p style="margin: 5px 0; color: #495057;">
+                                <i class="fas fa-phone"></i>
+                                <%= apt.phone %>
+                            </p>
+                            <p style="margin: 5px 0; color: #495057;">
+                                <i class="fas fa-calendar"></i>
+                                <%= apt.date %> - ساعت <%= apt.time %>
+                            </p>
+                            <p style="margin: 5px 0; font-size: 0.85rem; color: #6c757d;">
+                                <i class="far fa-clock"></i> زمان ثبت: <%= apt.formattedTime %>
+                            </p>
+                        </div>
+                        <button class="btn btn-danger delete-btn" data-id="<%= apt.id %>"
+                            data-name="<%= apt.fullName %>">
+                            <i class="fas fa-trash"></i> حذف
+                        </button>
+                    </div>
+                    <% }) %>
+                        <% } %>
+    </div>
+
+    <div class="footer">
+        <p>سیستم مدیریت نوبت‌دهی | نسخه 1.0</p>
+        <p style="font-size: 0.85rem; color: #6c757d;">
+            پشتیبانی فنی:
+            <a href="https://wa.me/+989964862705" target="_blank"
+                style="color: #4CAF50; text-decoration: none; font-weight: bold;"
+                onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">
+                حسین موسوی
+            </a>
+        </p>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+
+</html>
